@@ -1,7 +1,18 @@
+import { Button } from "@/components/ui/button";
 import React from "react";
+import { Header } from "./_components/Header";
 
 const page = () => {
-  return <div>Hello Users</div>;
+  return (
+    <div>
+      <div className="bg-[#18181B]">
+        <Header />
+      </div>
+      <div>
+        <div>sdf</div>
+      </div>
+    </div>
+  );
 };
 
 export default page;
