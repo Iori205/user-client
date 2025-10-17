@@ -9,7 +9,7 @@ const page = () => {
         <Header />
       </div>
       <div>
-        <div>sdf</div>
+        <div>Footer</div>
       </div>
     </div>
   );
