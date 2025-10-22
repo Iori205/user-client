@@ -10,7 +10,6 @@ import {
   FormDescription,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -43,19 +42,16 @@ export const SignUpPassword = () => {
     });
   };
 
-  // 2. Define a submit handler.
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
     console.log(values);
   }
 
   return (
     <div className="border rounded-xl max-w-2xl">
-        <div>
-            <h2>Create a strong password</h2>
-            <p>Create a strong password with letters, numbers</p>
-        </div>
+      <div>
+        <h2>Create a strong password</h2>
+        <p>Create a strong password with letters, numbers</p>
+      </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField

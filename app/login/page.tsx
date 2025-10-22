@@ -1,29 +1,70 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
 
-import { SignUpForm } from "@/app/_components/SignUpForm";
-import { SignUpPassword } from "@/app/_components/SignUpPassword";
-import { useState } from "react";
+const Page = () => {
+  const [password, setPassword] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
 
-export default function Home() {
-  const [step, setStep] = useState(0);
-  const StepComponents = [SignUpForm, SignUpPassword][step];
+  const router = useRouter();
 
-  const [email, setEmail] = useState("");
+  const [local, setLocal] = useState<string | null>(null);
 
-  const handleNextStep = () => {
-    setStep((prev) => prev + 1);
+  useEffect(() => {
+    if (localStorage) {
+      const local = localStorage.getItem("userEmail");
+      setLocal(local);
+      if (local) {
+        // router.push("/");
+      }
+    }
+  }, []);
+
+  const onLogin = async () => {
+    const result = await fetch("http://localhost:4000/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    });
+    const response = await result.json();
+    if (response.success) {
+      localStorage.setItem("userEmail", email);
+      router.push("/");
+    } else {
+      alert("Login failed");
+    }
   };
-
   return (
-    <main className="flex gap-12">
-      <StepComponents
-        email={email}
-        setEmail={setEmail}
-        handleNextStep={handleNextStep}
-      />
-      <div>
-        <img className="border rounded-lg" src="loginImage.png" />
+    <div className="flex flex-col items-center justify-center h-screen">
+      <div className="w-60">
+        <p>Email</p>
+        <Input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <p>Password</p>
+        <Input
+          type="password"
+          placeholder="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <Button variant="outline" onClick={onLogin}>
+          Login
+        </Button>
       </div>
-    </main>
+    </div>
   );
-}
+};
+
+export default Page;
